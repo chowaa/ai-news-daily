@@ -27,7 +27,7 @@ export function loadConfig(): IAppConfig {
       const model: IModelConfig = {
         ...DEFAULT_APP_CONFIG.model,
         ...(fileConfig.model ?? {}),
-        apiKey: fileConfig.model?.apiKey || process.env['DEEPSEEK_API_KEY'] || '',
+        apiKey: process.env['DEEPSEEK_API_KEY'] || fileConfig.model?.apiKey || '',
       };
 
       const topics: ITopicConfig[] = fileConfig.topics ?? DEFAULT_APP_CONFIG.topics;
