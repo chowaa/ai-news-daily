@@ -2,7 +2,7 @@ import { createContext, useState, useEffect, type ReactNode } from 'react';
 
 type ThemeMode = 'light' | 'dark';
 
-interface IThemeContext {
+export interface IThemeContext {
   mode: ThemeMode;
   toggle: () => void;
 }

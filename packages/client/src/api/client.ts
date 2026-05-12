@@ -7,7 +7,7 @@ class ApiClient {
     this.baseUrl = baseUrl;
   }
 
-  async get<T>(path: string, params?: Record<string, string | number | boolean>): Promise<T> {
+  async get<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
     const url = new URL(`${this.baseUrl}${path}`, window.location.origin);
     if (params) {
       Object.entries(params).forEach(([k, v]) => {
