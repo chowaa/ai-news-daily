@@ -1,16 +1,19 @@
-# AI News Daily Implementation Plan
+# AI News Daily 实现计划 / Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **给执行者：** 必须使用 subagent-driven-development（推荐）或 executing-plans 逐任务执行。步骤使用 `- [ ]` 复选框跟踪。
 
-**Goal:** Build a monorepo web app that aggregates developer news using DeepSeek API with configurable topics/categories, JSON cache, and dark-mode React frontend.
+**目标 / Goal:** 构建一个 Monorepo Web 应用，使用 DeepSeek API 聚合开发者新闻，支持可配置的主题/分类、JSON 缓存和暗色模式 React 前端。
+Build a monorepo web app that aggregates developer news using DeepSeek API with configurable topics/categories, JSON cache, and dark-mode React frontend.
 
-**Architecture:** pnpm workspaces monorepo with three packages — `@ai-news/shared` (types), `@ai-news/server` (Express + DeepSeek + JSON cache), `@ai-news/client` (React 18 + Vite + Ant Design + Tailwind). Runtime config editable from Settings page. API proxy via Vite dev server.
+**架构 / Architecture:** pnpm workspaces monorepo，含三个包 — `@ai-news/shared`（类型），`@ai-news/server`（Express + DeepSeek + JSON 缓存），`@ai-news/client`（React 18 + Vite + Ant Design + Tailwind）。运行时配置可在设置页面编辑。通过 Vite dev server 做 API 代理。
+pnpm workspaces monorepo with three packages — `@ai-news/shared` (types), `@ai-news/server` (Express + DeepSeek + JSON cache), `@ai-news/client` (React 18 + Vite + Ant Design + Tailwind). Runtime config editable from Settings page. API proxy via Vite dev server.
 
-**Tech Stack:** pnpm, TypeScript, Express, tsx, React 18, Vite, Ant Design 5.x, Tailwind CSS 4, react-router v6, openai SDK (for DeepSeek)
+**技术栈 / Tech Stack:** pnpm, TypeScript, Express, tsx, React 18, Vite, Ant Design 5.x, Tailwind CSS 4, react-router v6, openai SDK（用于 DeepSeek）
 
 ---
 
-### Task 1: Root workspace config
+### Task 1: Root workspace config / 根工作区配置
 
 **Files:**
 - Create: `pnpm-workspace.yaml`
@@ -87,7 +90,7 @@ Expected: all 5 files committed.
 
 ---
 
-### Task 2: Shared package (@ai-news/shared)
+### Task 2: Shared package / 共享类型包 (@ai-news/shared)
 
 **Files:**
 - Create: `packages/shared/package.json`
@@ -231,7 +234,7 @@ git add packages/shared/ && git commit -m "feat: add shared types package"
 
 ---
 
-### Task 3: Server scaffold
+### Task 3: Server scaffold / 服务端脚手架
 
 **Files:**
 - Create: `packages/server/package.json`
@@ -296,7 +299,7 @@ git add packages/server/package.json packages/server/tsconfig.json pnpm-lock.yam
 
 ---
 
-### Task 4: Server config module
+### Task 4: Server config module / 服务端配置模块
 
 **Files:**
 - Create: `packages/server/src/config.ts`
@@ -399,7 +402,7 @@ git add packages/server/src/config.ts && git commit -m "feat: add server config 
 
 ---
 
-### Task 5: Cache service
+### Task 5: Cache service / 缓存服务
 
 **Files:**
 - Create: `packages/server/src/services/cache.ts`
@@ -511,7 +514,7 @@ git add packages/server/src/services/cache.ts && git commit -m "feat: add cache 
 
 ---
 
-### Task 6: DeepSeek service
+### Task 6: DeepSeek service / DeepSeek 服务
 
 **Files:**
 - Create: `packages/server/src/services/deepseek.ts`
@@ -641,7 +644,7 @@ git add packages/server/src/services/deepseek.ts && git commit -m "feat: add dee
 
 ---
 
-### Task 7: Error middleware + rate limiter
+### Task 7: Error middleware + rate limiter / 错误中间件 + 频率限制
 
 **Files:**
 - Create: `packages/server/src/middleware/error.ts`
@@ -717,7 +720,7 @@ git add packages/server/src/middleware/ && git commit -m "feat: add error middle
 
 ---
 
-### Task 8: Express app + routes
+### Task 8: Express app + routes / 应用与路由
 
 **Files:**
 - Create: `packages/server/src/app.ts`
@@ -1014,7 +1017,7 @@ git add packages/server/src/app.ts packages/server/src/routes/ && git commit -m 
 
 ---
 
-### Task 9: Server entry point
+### Task 9: Server entry point / 服务端入口
 
 **Files:**
 - Create: `packages/server/src/index.ts`
@@ -1048,7 +1051,7 @@ git add packages/server/src/index.ts && git commit -m "feat: add server entry po
 
 ---
 
-### Task 10: Client scaffold
+### Task 10: Client scaffold / 前端脚手架
 
 **Files:**
 - Create: `packages/client/package.json`
@@ -1182,7 +1185,7 @@ git add packages/client/package.json packages/client/tsconfig.json packages/clie
 
 ---
 
-### Task 11: Client entry, App, ThemeContext, Router
+### Task 11: Client entry, App, ThemeContext, Router / 前端入口与应用壳
 
 **Files:**
 - Create: `packages/client/src/main.tsx`
@@ -1328,7 +1331,7 @@ git add packages/client/src/main.tsx packages/client/src/App.tsx packages/client
 
 ---
 
-### Task 12: API client + NewsContext
+### Task 12: API client + NewsContext / API 客户端 + 新闻状态
 
 **Files:**
 - Create: `packages/client/src/api/client.ts`
@@ -1638,7 +1641,7 @@ git add packages/client/src/api/ packages/client/src/context/NewsContext.tsx pac
 
 ---
 
-### Task 13: State components (Loading, Empty, Error)
+### Task 13: State components / 状态组件 (Loading, Empty, Error)
 
 **Files:**
 - Create: `packages/client/src/components/LoadingSkeleton.tsx`
@@ -1717,7 +1720,7 @@ git add packages/client/src/components/LoadingSkeleton.tsx packages/client/src/c
 
 ---
 
-### Task 14: Layout + ThemeToggle
+### Task 14: Layout + ThemeToggle / 布局 + 主题切换
 
 **Files:**
 - Create: `packages/client/src/components/Layout.tsx`
@@ -1802,7 +1805,7 @@ git add packages/client/src/components/Layout.tsx packages/client/src/components
 
 ---
 
-### Task 15: SearchBar + TimeFilter + CategoryTabs
+### Task 15: SearchBar + TimeFilter + CategoryTabs / 搜索 + 时间筛选 + 分类标签
 
 **Files:**
 - Create: `packages/client/src/components/SearchBar.tsx`
@@ -1926,7 +1929,7 @@ git add packages/client/src/components/SearchBar.tsx packages/client/src/compone
 
 ---
 
-### Task 16: NewsCard + NewsDetail
+### Task 16: NewsCard + NewsDetail / 新闻卡片 + 详情
 
 **Files:**
 - Create: `packages/client/src/components/NewsCard.tsx`
@@ -2047,7 +2050,7 @@ git add packages/client/src/components/NewsCard.tsx packages/client/src/componen
 
 ---
 
-### Task 17: NewsList + useInfiniteScroll
+### Task 17: NewsList + useInfiniteScroll / 新闻列表 + 无限滚动
 
 **Files:**
 - Create: `packages/client/src/hooks/useInfiniteScroll.ts`
@@ -2147,7 +2150,7 @@ git add packages/client/src/hooks/useInfiniteScroll.ts packages/client/src/compo
 
 ---
 
-### Task 18: Home page
+### Task 18: Home page / 首页
 
 **Files:**
 - Create: `packages/client/src/pages/Home.tsx`
@@ -2246,7 +2249,7 @@ git add packages/client/src/pages/Home.tsx && git commit -m "feat: add home page
 
 ---
 
-### Task 19: Settings page (ModelSettings + TopicManager)
+### Task 19: Settings page / 设置页面 (ModelSettings + TopicManager)
 
 **Files:**
 - Create: `packages/client/src/pages/Settings.tsx`
@@ -2440,7 +2443,7 @@ git add packages/client/src/pages/Settings.tsx && git commit -m "feat: add setti
 
 ---
 
-### Task 20: Integration — verify full dev flow
+### Task 20: Integration / 集成验证 — verify full dev flow
 
 - [ ] **Step 1: Install all dependencies**
 
@@ -2477,4 +2480,5 @@ Otherwise skip this commit — the full app should be working from the previous 
 
 ## Summary
 
-20 tasks, each self-contained with commit. Build order: root config → shared types → server (config → cache → deepseek → middleware → routes → entry) → client (scaffold → entry → API client → context → state components → layout → search/filter/tabs → cards → list → pages → integration).
+20 个任务，每个独立带提交。构建顺序 / 20 tasks, each self-contained with commit. Build order:
+根配置 root config → 共享类型 shared types → 服务端 server（配置 config → 缓存 cache → deepseek → 中间件 middleware → 路由 routes → 入口 entry）→ 前端 client（脚手架 scaffold → 入口 entry → API client → context → 状态组件 state components → 布局 layout → 搜索/筛选/标签 search/filter/tabs → 卡片 cards → 列表 list → 页面 pages → 集成 integration）。
