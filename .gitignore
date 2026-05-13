@@ -5,6 +5,9 @@ dist/
 data/cache/
 data/config.json
 data/debug/
+packages/server/data/
 logs/
+scripts/
+.claude/
 *.tsbuildinfo
 /.idea/
