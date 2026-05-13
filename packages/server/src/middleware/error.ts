@@ -1,26 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { IApiError } from '@ai-news/shared';
 
-const rateMap = new Map<string, number>();
-const RATE_WINDOW_MS = 60_000;
-
-export function rateLimiter(req: Request, res: Response, next: NextFunction): void {
-  const key = `${req.path}_${req.query['category'] ?? 'all'}_${req.query['date'] ?? 'today'}`;
-  const lastCall = rateMap.get(key);
-  const now = Date.now();
-
-  if (lastCall && (now - lastCall) < RATE_WINDOW_MS && req.query['forceRefresh'] === 'true') {
-    res.status(429).json({
-      code: 'RATE_LIMIT',
-      message: '请求太频繁，请稍等',
-    } satisfies IApiError);
-    return;
-  }
-
-  rateMap.set(key, now);
-  next();
-}
-
 export function globalErrorHandler(err: Error & { code?: string }, _req: Request, res: Response, _next: NextFunction): void {
   const code = err.code ?? 'INTERNAL_ERROR';
   const statusMap: Record<string, number> = {

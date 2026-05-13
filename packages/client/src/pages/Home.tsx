@@ -1,5 +1,5 @@
-import { useEffect, useCallback } from 'react';
-import { Row, Col, Space, Button, Select } from 'antd';
+import { useEffect, useCallback, useState } from 'react';
+import { Row, Col, Space, Button, Select, message } from 'antd';
 import { ReloadOutlined } from '@ant-design/icons';
 import { useNews } from '../hooks/useNews';
 import SearchBar from '../components/SearchBar';
@@ -19,18 +19,18 @@ export default function Home() {
     setTopic,
     fetchNews,
     fetchTopics,
+    refreshNews,
   } = useNews();
+
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     fetchTopics();
   }, [fetchTopics]);
 
-  const doFetch = useCallback(
-    (forceRefresh = false) => {
-      fetchNews({ topicId: currentTopicId, categoryId: currentCategoryId, date, search, page, forceRefresh });
-    },
-    [currentTopicId, currentCategoryId, date, search, page, fetchNews]
-  );
+  const doFetch = useCallback(() => {
+    fetchNews({ topicId: currentTopicId, categoryId: currentCategoryId, date, search, page });
+  }, [currentTopicId, currentCategoryId, date, search, page, fetchNews]);
 
   useEffect(() => {
     if (currentCategoryId) {
@@ -38,7 +38,18 @@ export default function Home() {
     }
   }, [currentTopicId, currentCategoryId, date, search]);
 
-  const handleRefresh = () => doFetch(true);
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    message.loading({ content: '正在获取最新新闻...', key: 'refresh', duration: 0 });
+    try {
+      await refreshNews();
+      message.success({ content: '刷新成功', key: 'refresh' });
+    } catch {
+      message.error({ content: '刷新失败，请稍后重试', key: 'refresh' });
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const handleTopicChange = (value: string) => {
     setTopic(value);
@@ -63,7 +74,7 @@ export default function Home() {
           <TimeFilter />
         </Col>
         <Col xs={24} sm={4} style={{ textAlign: 'right' }}>
-          <Button icon={<ReloadOutlined />} onClick={handleRefresh}>
+          <Button icon={<ReloadOutlined />} onClick={handleRefresh} loading={refreshing}>
             刷新
           </Button>
         </Col>

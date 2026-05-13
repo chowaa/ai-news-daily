@@ -63,15 +63,15 @@ export function saveConfig(config: IAppConfig): void {
   cachedConfig = config;
 }
 
-export function getCacheDir(): string {
-  const dir = path.join(getDataDir(), 'cache');
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-  return dir;
-}
-
 export function reloadConfig(): IAppConfig {
   cachedConfig = null;
   return loadConfig();
+}
+
+export function getMongoUri(): string {
+  return process.env['MONGO_URI'] || 'mongodb://localhost:27017/ai-news-daily';
+}
+
+export function getPort(): number {
+  return parseInt(String(process.env['PORT'] ?? '3001'), 10);
 }

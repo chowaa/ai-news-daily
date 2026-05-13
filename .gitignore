@@ -4,4 +4,7 @@ dist/
 *.log
 data/cache/
 data/config.json
+data/debug/
+logs/
+*.tsbuildinfo
 /.idea/

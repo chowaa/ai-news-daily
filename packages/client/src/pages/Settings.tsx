@@ -20,6 +20,7 @@ import { api } from '../api/client';
 function ModelSettings() {
   const [form] = Form.useForm<IModelConfig>();
   const [loading, setLoading] = useState(false);
+  const [testing, setTesting] = useState(false);
 
   useEffect(() => {
     api.get<IAppConfig>('/api/settings').then((config) => {
@@ -39,6 +40,24 @@ function ModelSettings() {
     }
   };
 
+  const handleTest = async () => {
+    setTesting(true);
+    try {
+      const values = form.getFieldsValue();
+      const result = await api.post<{ success: boolean; message: string }>('/api/settings/test-model', values);
+      if (result.success) {
+        message.success(result.message);
+      } else {
+        message.warning(result.message);
+      }
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '测试连接失败，请检查配置';
+      message.error(msg);
+    } finally {
+      setTesting(false);
+    }
+  };
+
   return (
     <Card title="模型配置" style={{ marginBottom: 16 }}>
       <Form form={form} layout="vertical" onFinish={onFinish} initialValues={{ provider: 'deepseek', baseURL: 'https://api.deepseek.com/v1', modelName: 'deepseek-v4-pro', apiKey: '' }}>
@@ -55,9 +74,14 @@ function ModelSettings() {
           <Input />
         </Form.Item>
         <Form.Item>
-          <Button type="primary" htmlType="submit" loading={loading}>
-            保存
-          </Button>
+          <Space>
+            <Button type="primary" htmlType="submit" loading={loading}>
+              保存
+            </Button>
+            <Button loading={testing} onClick={handleTest}>
+              测试连接
+            </Button>
+          </Space>
         </Form.Item>
       </Form>
     </Card>

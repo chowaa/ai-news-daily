@@ -33,7 +33,6 @@ export function useNews() {
     date: string;
     search: string;
     page: number;
-    forceRefresh?: boolean;
   }) => {
     dispatch({ type: 'FETCH_START' });
     try {
@@ -44,7 +43,6 @@ export function useNews() {
         search: params.search || undefined,
         page: params.page,
         pageSize: 10,
-        forceRefresh: params.forceRefresh ?? false,
       });
       dispatch({ type: 'FETCH_SUCCESS', items: res.data, pagination: res.pagination });
     } catch (err) {
@@ -71,6 +69,46 @@ export function useNews() {
       dispatch({ type: 'LOAD_MORE_ERROR', error: err as { code: string; message: string } });
     }
   }, [state.page, state.pagination, state.currentTopicId, state.currentCategoryId, state.date, state.search, dispatch]);
+
+  const refreshNews = useCallback(async () => {
+    const key = `${state.currentTopicId}_${state.currentCategoryId}_${state.date}`;
+
+    // 1. Trigger background generation
+    await api.post<{ status: string; key: string }>('/api/news/generate', {
+      topicId: state.currentTopicId,
+      categoryId: state.currentCategoryId,
+      date: state.date,
+    });
+
+    // 2. Poll until done
+    let attempts = 0;
+    while (attempts < 60) {
+      await new Promise((r) => setTimeout(r, 2000));
+      try {
+        const status = await api.get<{ status: string; itemsCount?: number; error?: string }>(
+          `/api/news/generate-status?topicId=${state.currentTopicId}&categoryId=${state.currentCategoryId}&date=${state.date}`,
+        );
+        if (status.status === 'done') {
+          break;
+        }
+        if (status.status === 'error') {
+          throw new Error(status.error ?? '生成失败');
+        }
+      } catch (err) {
+        throw err;
+      }
+      attempts++;
+    }
+
+    // 3. Reload news from DB
+    await fetchNews({
+      topicId: state.currentTopicId,
+      categoryId: state.currentCategoryId,
+      date: state.date,
+      search: state.search,
+      page: 1,
+    });
+  }, [state.currentTopicId, state.currentCategoryId, state.date, state.search, fetchNews]);
 
   const selectItem = useCallback((item: INewsItem) => {
     dispatch({ type: 'SELECT_ITEM', item });
@@ -102,6 +140,7 @@ export function useNews() {
     fetchCategories,
     fetchNews,
     loadMore,
+    refreshNews,
     selectItem,
     clearSelection,
     setTopic,
